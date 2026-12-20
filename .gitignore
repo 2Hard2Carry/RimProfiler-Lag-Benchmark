@@ -1,0 +1,13 @@
+@'
+# Build outputs / IDE
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# RimWorld local logs & temp artifacts
+*.log
+RimProfiler_Reports/
+'@ | Set-Content -Path .gitignore -Encoding utf8

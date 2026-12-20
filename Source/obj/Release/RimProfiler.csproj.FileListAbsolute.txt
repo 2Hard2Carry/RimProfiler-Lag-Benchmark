@@ -1,7 +1,0 @@
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\Source\obj\Release\RimProfiler.csproj.AssemblyReference.cache
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\Source\obj\Release\RimProfiler.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\Source\obj\Release\RimProfiler.AssemblyInfoInputs.cache
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\Source\obj\Release\RimProfiler.AssemblyInfo.cs
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\Source\obj\Release\RimProfiler.csproj.CoreCompileInputs.cache
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\1.7\Assemblies\RimProfiler.dll
-C:\Users\2Hard2Carry\Desktop\Antigravity\Rimworld\RimProfiler\Source\obj\Release\RimProfiler.dll
