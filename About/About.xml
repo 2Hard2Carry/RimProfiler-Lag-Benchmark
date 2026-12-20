@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimProfiler: Lag Benchmark</name>
+  <author>RimProfiler</author>
+  <packageId>rimprofiler.lagbenchmark</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>RimProfiler: Lag Benchmark finds out which mods are costing you TPS and FPS.
+
+Open the "Profiler" tab on the bottom bar, pick a duration (15s / 30s / 60s) and start a benchmark:
+
+- Isolated Benchmark (Save &amp; Reload) - recommended. Saves your colony to a temporary save, runs the benchmark at Ultrafast speed with auto-pause disabled, then reloads the save so the run leaves no trace in your game.
+- Live Profile (No Save/Reload) - measures in place. Safe for Commitment Mode, SOS2 or quick UI/FPS checks.
+- Orphan &amp; Corrupted Lord Scanner - detects broken or empty Lords across all loaded maps, creates a backup save first, and safely cleans only what you select.
+- Mod Freeze / Hibernation - safely freezes heavy mods or dependency bundles (including Vehicle Framework + dependent vehicle packs) with a mandatory backup save, world-map caravan blocking, reflection-based vehicle evacuation, optional content purge, and serialization-safe runtime loop hibernation.
+
+Zero idle overhead: nothing is scanned or patched at game startup. Profiling wrappers are injected only while a benchmark runs and are removed immediately afterwards.
+
+The report shows per-mod self time, real CPU share against wall-clock time, average cost per tick/frame, worst single-call spikes, call counts, a per-mod method drill-down, Harmony transpiler hotspots, GC activity and the unattributed (vanilla) share. Copy a summary to the clipboard or export a full .txt report.</description>
+</ModMetaData>

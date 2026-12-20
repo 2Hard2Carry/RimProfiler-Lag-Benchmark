@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MainButtonDef>
+    <defName>RimProfiler_Profiler</defName>
+    <label>Profiler</label>
+    <description>RimProfiler: benchmark your mod list and find out which mods cost TPS and FPS.</description>
+    <tabWindowClass>RimProfiler.MainTabWindow_Profiler</tabWindowClass>
+    <iconPath>UI/Buttons/MainButtons/RimProfiler</iconPath>
+    <order>200</order>
+    <buttonVisible>true</buttonVisible>
+    <canBeTutorDenied>false</canBeTutorDenied>
+    <validWithoutMap>false</validWithoutMap>
+  </MainButtonDef>
+</Defs>

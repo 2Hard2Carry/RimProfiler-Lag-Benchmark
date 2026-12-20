@@ -1,0 +1,111 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RimProfiler: Lag Benchmark
+    ===========================
+    Targets RimWorld 1.7 (Waylith engine, CoreCLR / .NET 10).
+    Compiled against the LOCAL game install (Assembly-CSharp.dll + UnityStubs.dll + Waylith compat layer)
+    and the local Harmony 3 mod (1.7/Assemblies/0Harmony.dll).
+    Output: ../1.7/Assemblies/RimProfiler.dll (selected via LoadFolders.xml).
+
+    Zero hard dependency on Vehicle Framework or any third-party mod besides Harmony.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputPath>..\1.7\Assemblies\</OutputPath>
+    <DefineConstants>$(DefineConstants);RW17;WAYLITH</DefineConstants>
+    <AssemblyName>RimProfiler</AssemblyName>
+    <RootNamespace>RimProfiler</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS1591;MSB3277;NU1701</NoWarn>
+    <Version>1.1.0</Version>
+    <Product>RimProfiler: Lag Benchmark</Product>
+  </PropertyGroup>
+
+  <!-- ===================== Local install auto-detection ===================== -->
+  <PropertyGroup Condition="'$(RimWorldDir)' == ''">
+    <RimWorldDir Condition="Exists('D:\SteamLibrary\steamapps\common\RimWorld\Assembly-CSharp.dll')">D:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RimWorldDir)' == ''">
+    <RimWorldDir Condition="Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Assembly-CSharp.dll') Or Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll')">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RimWorldDir)' == ''">
+    <RimWorldDir Condition="Exists('C:\Program Files\Steam\steamapps\common\RimWorld\Assembly-CSharp.dll')">C:\Program Files\Steam\steamapps\common\RimWorld</RimWorldDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RimWorldDir)' == ''">
+    <RimWorldDir Condition="Exists('E:\SteamLibrary\steamapps\common\RimWorld\Assembly-CSharp.dll')">E:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == '' And Exists('$(RimWorldDir)\Assembly-CSharp.dll')">$(RimWorldDir)</RimWorldManagedDir>
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == '' And Exists('$(RimWorldDir)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll')">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+    <SteamLibraryDir>$([System.IO.Path]::GetFullPath('$(RimWorldDir)\..\..\..'))</SteamLibraryDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(HarmonyModDir)' == ''">
+    <HarmonyModDir Condition="Exists('$(SteamLibraryDir)\steamapps\workshop\content\294100\2009463077\About\About.xml')">$(SteamLibraryDir)\steamapps\workshop\content\294100\2009463077</HarmonyModDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HarmonyModDir)' == ''">
+    <HarmonyModDir Condition="Exists('$(RimWorldDir)\Mods\Harmony\About\About.xml')">$(RimWorldDir)\Mods\Harmony</HarmonyModDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HarmonyModDir)' == ''">
+    <HarmonyModDir Condition="Exists('$(RimWorldDir)\Mods\HarmonyMod\About\About.xml')">$(RimWorldDir)\Mods\HarmonyMod</HarmonyModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityStubs" Condition="Exists('$(RimWorldManagedDir)\UnityStubs.dll')">
+      <HintPath>$(RimWorldManagedDir)\UnityStubs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Waylith.UnityCompat" Condition="Exists('$(RimWorldManagedDir)\Waylith.UnityCompat.dll')">
+      <HintPath>$(RimWorldManagedDir)\Waylith.UnityCompat.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Waylith" Condition="Exists('$(RimWorldManagedDir)\Waylith.dll')">
+      <HintPath>$(RimWorldManagedDir)\Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule" Condition="!Exists('$(RimWorldManagedDir)\UnityStubs.dll') And Exists('$(RimWorldManagedDir)\UnityEngine.CoreModule.dll')">
+      <HintPath>$(RimWorldManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule" Condition="!Exists('$(RimWorldManagedDir)\UnityStubs.dll') And Exists('$(RimWorldManagedDir)\UnityEngine.IMGUIModule.dll')">
+      <HintPath>$(RimWorldManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule" Condition="!Exists('$(RimWorldManagedDir)\UnityStubs.dll') And Exists('$(RimWorldManagedDir)\UnityEngine.TextRenderingModule.dll')">
+      <HintPath>$(RimWorldManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyModDir)\1.7\Assemblies\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ReportResolvedPaths" BeforeTargets="ResolveAssemblyReferences">
+    <Message Importance="high" Text="RimProfiler [$(TargetFramework)] RimWorldManagedDir = $(RimWorldManagedDir)" />
+    <Message Importance="high" Text="RimProfiler [$(TargetFramework)] HarmonyModDir      = $(HarmonyModDir)" />
+    <Error Condition="!Exists('$(RimWorldManagedDir)\Assembly-CSharp.dll')" Text="RimWorld installation not found. Pass -p:RimWorldDir=&quot;path\to\RimWorld&quot;." />
+    <Error Condition="!Exists('$(HarmonyModDir)\About\About.xml')" Text="Harmony mod (brrainz.harmony) not found. Pass -p:HarmonyModDir=&quot;path\to\HarmonyMod&quot;." />
+  </Target>
+
+</Project>
