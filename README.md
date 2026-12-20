@@ -40,7 +40,7 @@ Late-game colony (~208–209 active mods), 60 s isolated benchmarks (save & relo
 ```bash
 dotnet build -c Release
 ```
-
+```text
 ├── About/
 │   ├── About.xml
 │   └── Preview.png
@@ -49,6 +49,7 @@ dotnet build -c Release
 │   ├── Defs/MainButtonDefs/
 │   └── Textures/UI/Buttons/MainButtons/RimProfiler.png
 └── Source/
+```
 
 ## Caveats & Scope
 
