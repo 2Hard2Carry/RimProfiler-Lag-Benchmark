@@ -42,14 +42,54 @@ dotnet build -c Release
 ```
 ## Project Structure
 ```text
+RimProfiler/
+├── 1.7/
+│   ├── Assemblies/
+│   │   └── RimProfiler.dll
+│   └── Textures/
+│       └── UI/
+│           └── Buttons/
+│               └── MainButtons/
+│                   └── RimProfiler.png
 ├── About/
 │   ├── About.xml
 │   └── Preview.png
-├── 1.7/
-│   ├── Assemblies/RimProfiler.dll
-│   ├── Defs/MainButtonDefs/
-│   └── Textures/UI/Buttons/MainButtons/RimProfiler.png
-└── Source/
+├── Defs/
+│   └── MainButtonDefs/
+│       └── MainButtons.xml
+├── Source/
+│   ├── Components/
+│   │   └── GameComponent_RimProfiler.cs
+│   ├── Core/
+│   │   ├── BenchmarkController.cs
+│   │   ├── BenchmarkReport.cs
+│   │   ├── KnownModNotes.cs
+│   │   ├── MethodSlot.cs
+│   │   ├── ModRegistry.cs
+│   │   ├── PatchScanner.cs
+│   │   ├── ProfilerEngine.cs
+│   │   └── ReportExporter.cs
+│   ├── Freeze/
+│   │   ├── Dialog_FreezeMod.cs
+│   │   ├── Dialog_ModFreezeManager.cs
+│   │   ├── ModBundleResolver.cs
+│   │   ├── ModFreezeInspector.cs
+│   │   ├── ModHibernationEngine.cs
+│   │   └── VehicleEvacuator.cs
+│   ├── LordScanner/
+│   │   ├── Dialog_OrphanLordCleaner.cs
+│   │   └── OrphanLordScanner.cs
+│   ├── UI/
+│   │   ├── BenchmarkHudOverlay.cs
+│   │   ├── MainTabWindow_Profiler.cs
+│   │   ├── ProfilerControlPanel.cs
+│   │   └── Window_BenchmarkReport.cs
+│   ├── RimProfiler.csproj
+│   └── RimProfilerMod.cs
+├── .gitignore
+├── LICENSE
+├── LoadFolders.xml
+└── README.md
 ```
 
 ## Caveats & Scope
