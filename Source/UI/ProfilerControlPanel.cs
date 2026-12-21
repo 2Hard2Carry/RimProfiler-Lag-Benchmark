@@ -18,6 +18,7 @@ namespace RimProfiler.UI
             GameFont prevFont = Text.Font;
             TextAnchor prevAnchor = Text.Anchor;
             Color prevColor = GUI.color;
+            bool prevWordWrap = Text.WordWrap;
 
             try
             {
@@ -34,6 +35,7 @@ namespace RimProfiler.UI
                 float y = rect.y;
                 float x = rect.x;
                 float w = rect.width;
+                float descWidth = w - 8f;
 
                 // Header.
                 Text.Font = GameFont.Medium;
@@ -103,15 +105,19 @@ namespace RimProfiler.UI
                     scanDepth = ScanDepth.Deep;
                 }
                 GUI.color = Color.white;
-                y += 30f;
+                y += 33f;
 
                 Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.UpperLeft;
+                Text.WordWrap = true;
                 GUI.color = new Color(0.73f, 0.77f, 0.81f);
-                Widgets.Label(new Rect(x + 4f, y, w - 8f, 18f), isStandard
+                string scanDesc = isStandard
                     ? "Standard skips ultra-high-frequency StatWorker/StatPart/DrawAt/PostDraw calls to keep FPS/TPS responsive."
-                    : "Deep includes StatWorker/StatPart/DrawAt/PostDraw (slower — best for micro-stutter or rendering hunts).");
+                    : "Deep includes StatWorker/StatPart/DrawAt/PostDraw (slower — best for micro-stutter or rendering hunts).";
+                float scanDescHeight = Text.CalcHeight(scanDesc, descWidth) + 2f;
+                Widgets.Label(new Rect(x + 4f, y, descWidth, scanDescHeight), scanDesc);
                 GUI.color = Color.white;
-                y += 22f;
+                y += scanDescHeight + 6f;
 
                 // Environment warnings.
                 if (isMultiplayer)
@@ -153,10 +159,14 @@ namespace RimProfiler.UI
                 y += 40f;
 
                 Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.UpperLeft;
+                Text.WordWrap = true;
                 GUI.color = new Color(0.75f, 0.75f, 0.75f);
-                Widgets.Label(new Rect(x + 4f, y, w - 8f, 18f),
-                    "Recommended: auto-saves to RimProfiler_PreBenchmark, runs 2s warmup + " + duration + "s at Ultrafast, reloads and deletes the temp save.");
-                y += 24f;
+                string isolatedDesc =
+                    "Recommended: auto-saves to RimProfiler_PreBenchmark, runs 2s warmup + " + duration + "s at Ultrafast, reloads and deletes the temp save.";
+                float isolatedDescHeight = Text.CalcHeight(isolatedDesc, descWidth) + 2f;
+                Widgets.Label(new Rect(x + 4f, y, descWidth, isolatedDescHeight), isolatedDesc);
+                y += isolatedDescHeight + 6f;
 
                 if (clickedIsolated && canIsolated)
                 {
@@ -191,10 +201,14 @@ namespace RimProfiler.UI
                 y += 38f;
 
                 Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.UpperLeft;
+                Text.WordWrap = true;
                 GUI.color = new Color(0.75f, 0.75f, 0.75f);
-                Widgets.Label(new Rect(x + 4f, y, w - 8f, 18f),
-                    "Measures in-place without saving or reloading (safe for Commitment Mode, SOS2, or quick UI/FPS checks).");
-                y += 26f;
+                const string liveDesc =
+                    "Measures in-place without saving or reloading (safe for Commitment Mode, SOS2, or quick UI/FPS checks).";
+                float liveDescHeight = Text.CalcHeight(liveDesc, descWidth) + 2f;
+                Widgets.Label(new Rect(x + 4f, y, descWidth, liveDescHeight), liveDesc);
+                y += liveDescHeight + 8f;
 
                 if (clickedLive && canLive)
                     BenchmarkController.Start(false, duration, scanDepth);
@@ -263,6 +277,7 @@ namespace RimProfiler.UI
                 Text.Font = prevFont;
                 Text.Anchor = prevAnchor;
                 GUI.color = prevColor;
+                Text.WordWrap = prevWordWrap;
             }
         }
 
